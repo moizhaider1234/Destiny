@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$DESTINY — Destiny The Hero</title>
+<meta name="description" content="$DESTINY — in memory of Destiny The Hero. A Solana meme coin. Not financial advice. DYOR.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf4ee;
+    --bg-deep:#f5e9e0;
+    --paper:#ffffff;
+    --rose:#e0637d;
+    --rose-dim: rgba(224,99,125,0.35);
+    --gold:#d9a544;
+    --sky:#8fb3c9;
+    --ink:#3d2f2c;
+    --ink-dim:#8a7a73;
+    --line: rgba(61,47,44,0.12);
+    --panel: rgba(224,99,125,0.05);
+    --radius:16px;
+    --display:'Baloo 2', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--ink); font-family:var(--body); overflow-x:hidden; }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+  ::selection{ background:var(--rose); color:#fff; }
+
+  /* ---------- floating feathers ---------- */
+  #feathers{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .feather{
+    position:absolute; top:-40px; font-size:18px; opacity:0.5; color:var(--sky);
+    animation: feather-fall linear infinite;
+  }
+  @keyframes feather-fall{
+    0%{ transform:translateY(-40px) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.55; }
+    90%{ opacity:0.4; }
+    100%{ transform:translateY(110vh) translateX(40px) rotate(200deg); opacity:0; }
+  }
+
+  /* ---------- nav ---------- */
+  header.site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+    background:linear-gradient(to bottom, rgba(251,244,238,0.95), rgba(251,244,238,0));
+    backdrop-filter:blur(6px);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:17px; }
+  .brand img{ width:34px; height:34px; border-radius:10px; object-fit:cover; border:2px solid var(--rose); }
+  .brand .tick{ font-family:var(--mono); color:var(--rose); font-size:11.5px; font-weight:500; margin-left:2px; }
+  nav.links{ display:flex; gap:24px; font-size:13.5px; font-weight:600; }
+  nav.links a{ text-decoration:none; opacity:0.75; transition:opacity .2s, color .2s; }
+  nav.links a:hover{ opacity:1; color:var(--rose); }
+  .nav-cta{
+    font-family:var(--mono); font-size:11.5px; font-weight:700;
+    background:var(--rose); color:#fff; padding:10px 18px; border-radius:999px; text-decoration:none;
+    box-shadow:0 8px 20px -6px var(--rose-dim); transition:transform .15s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-2px); }
+  @media (max-width:860px){ nav.links{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden; z-index:1; }
+  .hero-bg{
+    position:absolute; inset:0; background-image:url('cover.jpg'); background-size:cover; background-position:center 25%;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(251,244,238,0.05) 0%, rgba(251,244,238,0.55) 55%, rgba(251,244,238,0.98) 100%);
+  }
+  .hero-inner{ position:relative; z-index:2; max-width:1180px; margin:0 auto; width:100%; padding:0 24px 74px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11.5px; font-weight:600;
+    color:var(--rose); background:rgba(224,99,125,0.1); border:1px solid rgba(224,99,125,0.3);
+    padding:6px 12px; border-radius:999px; margin-bottom:22px; letter-spacing:0.4px; text-transform:uppercase;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--rose); box-shadow:0 0 8px var(--rose); animation:pulse 1.3s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  h1.hero-title{
+    font-family:var(--display); font-weight:700; font-size:clamp(2.4rem,7vw,5.2rem); line-height:1; letter-spacing:-0.5px; color:var(--ink);
+  }
+  h1.hero-title .hi{ color:var(--rose); }
+  .hero-sub{ max-width:560px; margin-top:18px; font-size:1.05rem; color:var(--ink-dim); }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
+  .btn-primary, .btn-ghost{
+    font-family:var(--mono); font-weight:700; font-size:13.5px; padding:15px 26px; border-radius:999px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{ background:var(--rose); color:#fff; box-shadow:0 10px 26px -8px var(--rose-dim); }
+  .btn-primary:hover{ transform:translateY(-3px); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ink); background:rgba(255,255,255,0.6); }
+  .btn-ghost:hover{ border-color:var(--rose); color:var(--rose); transform:translateY(-3px); }
+  .ca-row{
+    margin-top:26px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-dim);
+    background:rgba(255,255,255,0.75); border:1px solid var(--line); border-radius:10px; padding:10px 14px;
+  }
+  .ca-row .ca-val{ color:var(--rose); overflow-wrap:anywhere; }
+  .copy-btn{
+    font-family:var(--mono); font-size:11px; font-weight:700; cursor:pointer;
+    background:transparent; border:1px solid var(--rose); color:var(--rose);
+    padding:6px 10px; border-radius:7px; white-space:nowrap; transition:background .15s, color .15s;
+  }
+  .copy-btn:hover{ background:var(--rose); color:#fff; }
+
+  /* ---------- marquee ---------- */
+  .marquee{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg-deep); overflow:hidden; white-space:nowrap; position:relative; z-index:2; }
+  .marquee-track{ display:inline-flex; gap:60px; padding:13px 0; animation:scroll-left 24s linear infinite; }
+  .marquee-track span{ font-family:var(--mono); font-size:12px; color:var(--rose); letter-spacing:0.4px; font-weight:600; }
+  .marquee-track span em{ color:var(--ink-dim); font-style:normal; margin-left:12px; }
+  @keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- sections general ---------- */
+  section{ position:relative; z-index:2; padding:105px 24px; max-width:1180px; margin:0 auto; }
+  .section-tag{ font-family:var(--mono); font-size:11.5px; color:var(--rose); display:flex; align-items:center; gap:10px; margin-bottom:16px; text-transform:uppercase; letter-spacing:0.4px; font-weight:600; }
+  .section-tag::before{ content:''; width:26px; height:2px; background:var(--rose); border-radius:2px; }
+  h2.section-title{ font-family:var(--display); font-weight:700; font-size:clamp(1.9rem,4.2vw,2.9rem); max-width:780px; color:var(--ink); }
+  .section-desc{ max-width:620px; margin-top:16px; color:var(--ink-dim); }
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- her story ---------- */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:52px; align-items:center; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-media{ position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); box-shadow:0 30px 70px -35px rgba(61,47,44,0.35); }
+  .about-copy p + p{ margin-top:16px; color:var(--ink-dim); }
+  .about-copy strong{ color:var(--ink); }
+  .stat-row{ display:flex; gap:28px; margin-top:30px; flex-wrap:wrap; }
+  .stat .num{ font-family:var(--mono); font-size:1.7rem; color:var(--rose); font-weight:700; }
+  .stat .lab{ font-family:var(--mono); font-size:10.5px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.5px; }
+
+  /* ---------- tribute wall (interactive) ---------- */
+  .tribute-card{
+    margin-top:52px; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px; box-shadow:0 20px 50px -35px rgba(61,47,44,0.3);
+  }
+  .candle-row{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:26px; }
+  .candle-btn{
+    display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-weight:700; font-size:13px;
+    background:var(--gold); color:#3d2f2c; border:none; border-radius:999px; padding:13px 22px; cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .candle-btn:hover{ transform:translateY(-2px); }
+  .candle-flame{ font-size:16px; animation:flicker 1.6s ease-in-out infinite; }
+  @keyframes flicker{ 0%,100%{ transform:scale(1) rotate(0deg);} 50%{ transform:scale(1.15) rotate(-4deg);} }
+  .candle-count{ font-family:var(--mono); font-size:13px; color:var(--ink-dim); }
+  .tribute-input-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .tribute-input{
+    flex:1; min-width:220px; background:var(--bg); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; color:var(--ink); font-family:var(--body); font-size:14px;
+  }
+  .tribute-input:focus{ outline:none; border-color:var(--rose); }
+  .tribute-btn{
+    font-family:var(--mono); font-weight:700; font-size:13px; background:var(--rose); color:#fff;
+    border:none; border-radius:10px; padding:14px 22px; cursor:pointer; transition:transform .15s ease;
+  }
+  .tribute-btn:hover{ transform:translateY(-2px); }
+  .tribute-list{ margin-top:22px; display:flex; flex-direction:column; gap:12px; max-height:280px; overflow-y:auto; }
+  .tribute-msg{
+    font-size:13.5px; color:var(--ink); background:var(--bg); border-left:3px solid var(--rose);
+    border-radius:8px; padding:12px 14px;
+  }
+  .tribute-msg .t-time{ display:block; font-family:var(--mono); font-size:10.5px; color:var(--ink-dim); margin-top:4px; }
+  .tribute-note{ font-size:12px; color:var(--ink-dim); margin-top:14px; font-style:italic; }
+
+  /* ---------- tokenomics ---------- */
+  .tok-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:52px; }
+  @media (max-width:900px){ .tok-grid{ grid-template-columns:repeat(2,1fr); } }
+  .tok-card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px 20px; transition:transform .2s ease, border-color .2s ease; }
+  .tok-card:hover{ transform:translateY(-6px); border-color:var(--rose); }
+  .tok-card .tok-val{ font-family:var(--mono); font-size:1.5rem; color:var(--rose); font-weight:700; }
+  .tok-card .tok-lab{ margin-top:8px; font-size:12.5px; color:var(--ink-dim); }
+
+  /* ---------- how to buy ---------- */
+  .steps{ margin-top:52px; display:grid; gap:18px; }
+  .step{ display:grid; grid-template-columns:50px 1fr; gap:20px; align-items:start; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; }
+  .step .step-num{ font-family:var(--mono); font-weight:700; font-size:1.1rem; color:#fff; background:var(--rose); width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
+  .step h3{ font-family:var(--display); font-size:1.05rem; margin-bottom:6px; }
+  .step p{ color:var(--ink-dim); font-size:0.94rem; }
+
+  /* ---------- roadmap ---------- */
+  .road-line{ position:relative; margin-top:60px; padding-left:26px; border-left:1px dashed var(--line); }
+  .road-item{ position:relative; padding-bottom:46px; }
+  .road-item:last-child{ padding-bottom:0; }
+  .road-item::before{ content:''; position:absolute; left:-32px; top:2px; width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid var(--rose); }
+  .road-phase{ font-family:var(--mono); font-size:11px; color:var(--rose); letter-spacing:1px; text-transform:uppercase; font-weight:600; }
+  .road-item h3{ font-family:var(--display); font-size:1.2rem; margin:6px 0 8px; }
+  .road-item p{ color:var(--ink-dim); max-width:560px; }
+
+  /* ---------- gallery ---------- */
+  .gallery{ margin-top:52px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  @media (max-width:860px){ .gallery{ grid-template-columns:repeat(2,1fr); } }
+  .gallery-tile{ position:relative; aspect-ratio:1/1; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .gallery-tile img{ width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+  .gallery-tile:hover img{ transform:scale(1.08); }
+  .gallery-tile .tile-tag{ position:absolute; bottom:8px; left:8px; font-family:var(--mono); font-size:10px; background:rgba(255,255,255,0.85); border:1px solid var(--line); color:var(--rose); padding:4px 8px; border-radius:999px; font-weight:600; }
+  .gallery-tile.tall{ grid-row:span 2; }
+
+  /* ---------- faq ---------- */
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-q{ width:100%; text-align:left; background:none; border:none; color:var(--ink); font-family:var(--display); font-size:1rem; font-weight:600; padding:22px 0; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+  .faq-q .plus{ font-family:var(--mono); color:var(--rose); font-size:1.3rem; transition:transform .25s ease; flex:none; }
+  .faq-item.open .faq-q .plus{ transform:rotate(45deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .35s ease; color:var(--ink-dim); font-size:0.95rem; }
+  .faq-a p{ padding-bottom:20px; max-width:640px; }
+
+  .disclaimer{ margin-top:52px; font-family:var(--mono); font-size:11.5px; color:var(--ink-dim); background:rgba(224,99,125,0.06); border:1px solid rgba(224,99,125,0.22); border-radius:12px; padding:16px 18px; }
+  .disclaimer strong{ color:var(--rose); }
+
+  footer{ position:relative; z-index:2; border-top:1px solid var(--line); padding:50px 24px 30px; background:var(--bg-deep); }
+  .footer-inner{ max-width:1180px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px; }
+  .footer-brand{ font-family:var(--display); font-weight:700; font-size:1.1rem; }
+  .footer-brand span{ color:var(--rose); }
+  .footer-links{ display:flex; gap:22px; font-family:var(--mono); font-size:11.5px; }
+  .footer-links a{ text-decoration:none; color:var(--ink-dim); transition:color .2s; }
+  .footer-links a:hover{ color:var(--rose); }
+  .footer-bottom{ max-width:1180px; margin:30px auto 0; font-size:10.5px; color:var(--ink-dim); font-family:var(--mono); }
+
+  .toast{ position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--rose); color:#fff; font-family:var(--mono); font-size:13px; font-weight:700; padding:10px 18px; border-radius:999px; opacity:0; pointer-events:none; z-index:100; transition:opacity .25s ease, transform .25s ease; }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div id="feathers"></div>
+
+<header class="site-nav">
+  <div class="brand">
+    <img src="logo.png" alt="Destiny logo">
+    DESTINY <span class="tick">$DESTINY</span>
+  </div>
+  <nav class="links">
+    <a href="#story">Her Story</a>
+    <a href="#tribute">Tribute Wall</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#buy">How to Buy</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="nav-cta" href="#buy">Buy $DESTINY</a>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> LIVE ON SOLANA · PUMP.FUN · $DESTINY</div>
+    <h1 class="hero-title">Destiny<br>The <span class="hi">Hero.</span></h1>
+    <p class="hero-sub">A family dog who put herself between a vicious wolf attack and the two people she loved most — a two-year-old boy and his dad. $DESTINY exists so her story doesn't stop being told.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://pump.fun/coin/SMTBQpPyZANgP7joCtXThiv3GXHUcjCMGpaE3R7pump" target="_blank" rel="noopener">▲ Buy on pump.fun</a>
+      <a class="btn-ghost" href="#story">Read her story ↓</a>
+    </div>
+    <div class="ca-row">
+      CA: <span class="ca-val" id="ca-text">SMTBQpPyZANgP7joCtXThiv3GXHUcjCMGpaE3R7pump</span>
+      <button class="copy-btn" onclick="copyCA()">COPY</button>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<!-- ================= HER STORY ================= -->
+<section id="story">
+  <div class="section-tag reveal">01 · HER STORY</div>
+  <h2 class="section-title reveal">She didn't hesitate.</h2>
+  <div class="about-grid">
+    <div class="about-media reveal">
+      <img src="cover.jpg" alt="Destiny">
+    </div>
+    <div class="about-copy reveal">
+      <p><strong>Destiny</strong> was a family dog. When a vicious wolf attacked, she put herself in front of a two-year-old boy and his dad — protecting them at the cost of her own life.</p>
+      <p>That's the whole story. No spin, no exaggeration needed. She did what she did because that's who she was, and the people who loved her wanted the world to know her name.</p>
+      <p><strong>$DESTINY</strong> is a fair-launch meme coin built in her memory — a way for people who hear her story to hold something with her name on it, and keep it moving.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">100%</div><div class="lab">Fair Launch</div></div>
+        <div class="stat"><div class="num">0 / 0</div><div class="lab">Buy / Sell Tax</div></div>
+        <div class="stat"><div class="num">SOL</div><div class="lab">Chain</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRIBUTE WALL (interactive) ================= -->
+<section id="tribute">
+  <div class="section-tag reveal">02 · TRIBUTE WALL</div>
+  <h2 class="section-title reveal">Light a candle. Leave her a word.</h2>
+  <p class="section-desc reveal">A small way to say thank you to a dog who didn't get a choice, and made the right one anyway.</p>
+  <div class="tribute-card reveal">
+    <div class="candle-row">
+      <button class="candle-btn" id="candle-btn"><span class="candle-flame">🕯️</span> Light a candle</button>
+      <span class="candle-count" id="candle-count">0 candles lit this visit</span>
+    </div>
+    <div class="tribute-input-row">
+      <input class="tribute-input" id="tribute-input" type="text" maxlength="180" placeholder="Leave a message for Destiny...">
+      <button class="tribute-btn" id="tribute-btn">Leave tribute</button>
+    </div>
+    <div class="tribute-list" id="tribute-list"></div>
+    <div class="tribute-note">Messages shown here are local to your visit and aren't saved or shared — this is a simple space to write something, not a public feed.</div>
+  </div>
+</section>
+
+<!-- ================= TOKENOMICS ================= -->
+<section id="tokenomics">
+  <div class="section-tag reveal">03 · TOKENOMICS</div>
+  <h2 class="section-title reveal">Simple by design. Nothing to hide.</h2>
+  <p class="section-desc reveal">No team wallet, no hidden mint, no vesting cliff. Same launch curve for everyone, verifiable on-chain.</p>
+  <div class="tok-grid">
+    <div class="tok-card reveal"><div class="tok-val">1B</div><div class="tok-lab">Total Supply</div></div>
+    <div class="tok-card reveal"><div class="tok-val">0%</div><div class="tok-lab">Team Allocation</div></div>
+    <div class="tok-card reveal"><div class="tok-val">0/0</div><div class="tok-lab">Buy/Sell Tax</div></div>
+    <div class="tok-card reveal"><div class="tok-val">Locked</div><div class="tok-lab">LP via pump.fun bonding curve</div></div>
+  </div>
+</section>
+
+<!-- ================= HOW TO BUY ================= -->
+<section id="buy">
+  <div class="section-tag reveal">04 · HOW TO BUY</div>
+  <h2 class="section-title reveal">Four steps. Same as every holder.</h2>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div><h3>Get a Solana wallet</h3><p>Install Phantom, Solflare, or Backpack. Save your seed phrase offline — never share it with anyone or any site.</p></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div><h3>Fund it with SOL</h3><p>Buy SOL on an exchange and withdraw it to your wallet, or transfer in from an existing wallet.</p></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div><h3>Go to pump.fun</h3><p>Paste the contract address below into pump.fun or a Solana DEX aggregator, and verify it matches exactly before swapping.</p></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div><h3>Swap SOL for $DESTINY</h3><p>Confirm the transaction in your wallet. Always double-check the contract address — copies and fake tokens exist.</p></div>
+    </div>
+  </div>
+  <div class="ca-row reveal" style="margin-top:26px;">
+    CA: <span class="ca-val">SMTBQpPyZANgP7joCtXThiv3GXHUcjCMGpaE3R7pump</span>
+    <button class="copy-btn" onclick="copyCA()">COPY</button>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section id="roadmap">
+  <div class="section-tag reveal">05 · HER LEGACY</div>
+  <h2 class="section-title reveal">Not promises. Just phases of remembering her.</h2>
+  <div class="road-line">
+    <div class="road-item reveal">
+      <div class="road-phase">PHASE 1</div>
+      <h3>Telling Her Story</h3>
+      <p>Fair launch on pump.fun. Her story reaches the first holders.</p>
+    </div>
+    <div class="road-item reveal">
+      <div class="road-phase">PHASE 2</div>
+      <h3>The Tribute Wall Grows</h3>
+      <p>Community grows, more people hear about her, more candles get lit.</p>
+    </div>
+    <div class="road-item reveal">
+      <div class="road-phase">PHASE 3</div>
+      <h3>Wider Listings</h3>
+      <p>Push for listing on trackers and aggregators as volume and holder count justify it. No guarantees, no timeline.</p>
+    </div>
+    <div class="road-item reveal">
+      <div class="road-phase">PHASE 4</div>
+      <h3>She's Not Forgotten</h3>
+      <p>Whatever comes next gets decided by whoever's still holding — but her name keeps circulating either way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="section-tag reveal">06 · IN HER MEMORY</div>
+  <h2 class="section-title reveal">A few more of her.</h2>
+  <div class="gallery">
+    <div class="gallery-tile tall reveal"><img src="cover.jpg" alt="Destiny 1"><span class="tile-tag">Destiny</span></div>
+    <div class="gallery-tile reveal"><img src="logo.png" alt="Destiny 2"><span class="tile-tag">Destiny</span></div>
+    <div class="gallery-tile reveal"><img src="cover.jpg" alt="Destiny 3"><span class="tile-tag">Destiny</span></div>
+    <div class="gallery-tile reveal"><img src="logo.png" alt="Destiny 4"><span class="tile-tag">Destiny</span></div>
+  </div>
+  <p class="section-desc reveal" style="margin-top:20px;">Placeholder tiles above reuse your two images — add more real photos of her to the repo and swap the <code>src</code> values to fill this out properly.</p>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="section-tag reveal">07 · FAQ</div>
+  <h2 class="section-title reveal">Before you ape, read this.</h2>
+  <div style="margin-top:40px;">
+    <div class="faq-item reveal">
+      <button class="faq-q">What is $DESTINY?<span class="plus">+</span></button>
+      <div class="faq-a"><p>A community meme coin launched on pump.fun (Solana), created in memory of a family dog named Destiny who protected a two-year-old boy and his father from a wolf attack. It has no utility beyond being a coin people hold in her memory.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Is this financial advice?<span class="plus">+</span></button>
+      <div class="faq-a"><p>No. Nothing on this site is financial, investment, or legal advice. Meme coins are highly volatile and speculative — only ever risk what you can afford to lose completely, and do your own research before buying anything.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">How do I verify the real contract address?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Always copy the CA directly from this page or the official pump.fun listing, and compare it character-by-character before swapping. Never trust a contract address pasted in a DM or comment.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Is there a team allocation or presale?<span class="plus">+</span></button>
+      <div class="faq-a"><p>No. $DESTINY launched as a fair-launch token directly on pump.fun's bonding curve, with the same entry available to every buyer from day one.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Where can I follow updates?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Links to official socials go in the footer below — update them with your real X/Telegram/Discord URLs before publishing this site.</p></div>
+    </div>
+  </div>
+  <div class="disclaimer reveal">
+    <strong>Risk notice:</strong> $DESTINY is a meme coin with no intrinsic value or expectation of financial return. Crypto assets are highly volatile; prices can go to zero. This website is for tribute and community purposes only and does not constitute financial advice. Always verify the contract address independently before transacting.
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">DESTINY <span>THE HERO</span></div>
+    <div class="footer-links">
+      <a href="#" target="_blank" rel="noopener">Twitter / X</a>
+      <a href="#" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://pump.fun/coin/SMTBQpPyZANgP7joCtXThiv3GXHUcjCMGpaE3R7pump" target="_blank" rel="noopener">pump.fun</a>
+      <a href="https://solscan.io/token/SMTBQpPyZANgP7joCtXThiv3GXHUcjCMGpaE3R7pump" target="_blank" rel="noopener">Solscan</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Destiny The Hero. In loving memory. Not financial advice. DYOR.</div>
+</footer>
+
+<div class="toast" id="toast">Contract address copied</div>
+
+<script>
+  // ---- floating feathers ----
+  const featherLayer = document.getElementById('feathers');
+  const featherCount = 14;
+  for(let i=0;i<featherCount;i++){
+    const f = document.createElement('div');
+    f.className = 'feather';
+    f.textContent = '❋';
+    f.style.left = (Math.random()*100) + 'vw';
+    f.style.fontSize = (12 + Math.random()*14) + 'px';
+    f.style.animationDuration = (14 + Math.random()*12) + 's';
+    f.style.animationDelay = (Math.random()*14) + 's';
+    featherLayer.appendChild(f);
+  }
+
+  // ---- copy CA ----
+  function copyCA(){
+    const text = document.getElementById('ca-text').textContent.trim();
+    navigator.clipboard.writeText(text).then(()=>{
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'), 1800);
+    });
+  }
+
+  // ---- marquee content ----
+  const items = [
+    "$DESTINY", "DESTINY THE HERO", "CA: SMTBQpPyZANgP7joCtXThiv3GXHUcjCMGpaE3R7pump",
+    "FAIR LAUNCH", "0/0 TAX", "IN HER MEMORY", "SOLANA", "PUMP.FUN"
+  ];
+  const track = document.getElementById('marquee-track');
+  const mHtml = items.map(i => `<span>${i}<em>//</em></span>`).join('');
+  track.innerHTML = mHtml + mHtml;
+
+  // ---- scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---- faq accordion ----
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // ---- candle lighting ----
+  let candleCount = 0;
+  const candleBtn = document.getElementById('candle-btn');
+  const candleCountEl = document.getElementById('candle-count');
+  candleBtn.addEventListener('click', ()=>{
+    candleCount++;
+    candleCountEl.textContent = candleCount + (candleCount === 1 ? ' candle lit this visit' : ' candles lit this visit');
+  });
+
+  // ---- tribute wall ----
+  const tInput = document.getElementById('tribute-input');
+  const tBtn = document.getElementById('tribute-btn');
+  const tList = document.getElementById('tribute-list');
+  function addTribute(){
+    const val = tInput.value.trim();
+    if(!val) return;
+    const row = document.createElement('div');
+    row.className = 'tribute-msg';
+    const now = new Date();
+    row.innerHTML = `${escapeHtml(val)}<span class="t-time">${now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>`;
+    tList.prepend(row);
+    tInput.value = '';
+  }
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+  tBtn.addEventListener('click', addTribute);
+  tInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') addTribute(); });
+</script>
+
+</body>
+</html>
